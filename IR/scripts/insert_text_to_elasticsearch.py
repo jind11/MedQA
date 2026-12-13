@@ -24,7 +24,7 @@ def sentences_to_elasticsearch_payload(sentences):
   for sentence in sentences:
     payload_lines += [ json.dumps({"index":{}}) ]
     payload_lines += [ json.dumps({"body":sentence}) ]
-  return "\n".join(payload_lines)
+  return "\n".join(payload_lines) + ("\n" if payload_lines else "")
 
 def bulk_load_elasticsearch(sentences, url):
   payload = sentences_to_elasticsearch_payload(sentences)
